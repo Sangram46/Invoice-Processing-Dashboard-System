@@ -1,7 +1,9 @@
 const Invoice = require('../models/Invoice');
-const { parsePDF } = require('../utils/invoiceParser');
+const { parsePDF, parseImage } = require('../utils/invoiceParser');
 const path = require('path');
 const fs = require('fs');
+
+const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/jpg'];
 
 const parseInvoiceFile = async (req, res, next) => {
   try {
@@ -13,6 +15,8 @@ const parseInvoiceFile = async (req, res, next) => {
 
     if (req.file.mimetype === 'application/pdf') {
       parsedData = await parsePDF(req.file.path);
+    } else if (IMAGE_TYPES.includes(req.file.mimetype)) {
+      parsedData = await parseImage(req.file.path);
     }
 
     // Clean up the temp file after parsing
@@ -35,6 +39,8 @@ const uploadInvoice = async (req, res, next) => {
 
     if (req.file.mimetype === 'application/pdf') {
       parsedData = await parsePDF(req.file.path);
+    } else if (IMAGE_TYPES.includes(req.file.mimetype)) {
+      parsedData = await parseImage(req.file.path);
     }
 
     const invoiceData = {

@@ -50,7 +50,7 @@ export default function InvoicesPage() {
     setConfirmModal({
       isOpen: true,
       title: 'Delete Invoice?',
-      message: `This will permanently delete invoice "${inv?.invoiceNumber || id}". The uploaded file will also be removed. This action cannot be undone.`,
+      message: `This will permanently delete invoice "${inv?.invoiceNumber || id}". The uploaded file or Image will also be removed. This action cannot be undone.`,
       confirmText: 'Delete Invoice',
       variant: 'danger',
       onConfirm: async () => {

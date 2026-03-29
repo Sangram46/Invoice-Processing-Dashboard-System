@@ -1,11 +1,9 @@
 import { useNavigate } from 'react-router-dom';
 import { formatCurrency, formatDate, getStatusColor } from '../../utils/formatters';
 import { Eye, Trash2, FileText } from 'lucide-react';
-import { useAuth } from '../../contexts/AuthContext';
 
 export default function InvoiceTable({ invoices, onDelete }) {
   const navigate = useNavigate();
-  const { isAdmin } = useAuth();
 
   if (!invoices || invoices.length === 0) {
     return (
@@ -58,7 +56,7 @@ export default function InvoiceTable({ invoices, onDelete }) {
                     >
                       <Eye className="w-4 h-4 text-gray-400 group-hover:text-blue-600" />
                     </button>
-                    {isAdmin && onDelete && (
+                    {onDelete && (
                       <button
                         onClick={() => onDelete(inv._id)}
                         className="p-2 rounded-lg hover:bg-red-50 transition-colors group"
@@ -102,7 +100,7 @@ export default function InvoiceTable({ invoices, onDelete }) {
               >
                 <Eye className="w-3.5 h-3.5 mr-1" /> View
               </button>
-              {isAdmin && onDelete && (
+              {onDelete && (
                 <button
                   onClick={() => onDelete(inv._id)}
                   className="btn-danger text-xs py-1.5 px-3"

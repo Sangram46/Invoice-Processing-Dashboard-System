@@ -20,6 +20,6 @@ router.post('/upload', upload.single('invoice'), uploadInvoice);
 router.get('/', getInvoices);
 router.get('/:id', getInvoiceById);
 router.put('/:id', updateInvoice);
-router.delete('/:id', roleAuth('admin'), deleteInvoice);
+router.delete('/:id', deleteInvoice);
 
 module.exports = router;

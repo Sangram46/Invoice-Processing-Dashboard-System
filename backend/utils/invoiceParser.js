@@ -1,6 +1,27 @@
 const fs = require('fs');
 const path = require('path');
 
+/* ─── Extract text from image using Tesseract OCR ─── */
+const parseImage = async (filePath) => {
+  try {
+    const Tesseract = require('tesseract.js');
+    const { data: { text } } = await Tesseract.recognize(filePath, 'eng');
+
+    const invoiceNumber = extractInvoiceNumber(text);
+    const date = extractDate(text);
+    const amount = extractAmount(text);
+    const vendor = extractVendor(text);
+    const description = extractDescription(text);
+
+    return { invoiceNumber, date, amount, vendor, description };
+  } catch (error) {
+    console.error('Image OCR error:', error.message);
+    return { invoiceNumber: null, date: null, amount: null, vendor: null, description: null };
+  }
+};
+
+/* ─── Extract text from PDF using pdfjs-dist ─── */
+
 const parsePDF = async (filePath) => {
   try {
     const pdfjsLib = require('pdfjs-dist');
@@ -135,4 +156,4 @@ const extractDescription = (text) => {
   return null;
 };
 
-module.exports = { parsePDF };
+module.exports = { parsePDF, parseImage };

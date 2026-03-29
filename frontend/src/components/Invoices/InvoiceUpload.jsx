@@ -28,7 +28,8 @@ export default function InvoiceUpload() {
   });
 
   const parseFile = async (selectedFile) => {
-    if (selectedFile.type !== 'application/pdf') return;
+    const parseable = ['application/pdf', 'image/png', 'image/jpeg', 'image/jpg'];
+    if (!parseable.includes(selectedFile.type)) return;
     setParsing(true);
     try {
       const formData = new FormData();
@@ -46,7 +47,7 @@ export default function InvoiceUpload() {
         description: pd.description || prev.description,
         status: prev.status,
       }));
-      toast.success('Data extracted from PDF!');
+      toast.success('Data extracted from file!');
     } catch {
       toast('Could not extract data — fill in manually', { icon: 'ℹ️' });
     } finally {
@@ -153,7 +154,9 @@ export default function InvoiceUpload() {
         <div className="card p-5 bg-green-50 border-green-200">
           <div className="flex items-center gap-2 mb-3">
             <Sparkles className="w-5 h-5 text-green-600" />
-            <h4 className="text-sm font-semibold text-green-800">Auto-Extracted from PDF — fields pre-filled below</h4>
+            <h4 className="text-sm font-semibold text-green-800">
+              Auto-Extracted from {file?.name?.split('.').pop()?.toUpperCase() || 'file'} — fields pre-filled below
+            </h4>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
             <div><span className="text-green-600">Invoice #:</span> <span className="font-medium">{parsedData.invoiceNumber || '—'}</span></div>
